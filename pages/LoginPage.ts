@@ -55,8 +55,8 @@ export class LoginPage {
     }
 
     async getloginErrorMessage():Promise<null | string>{
-       
-        return(this.txtErrorMessage.textContent());
+        await this.txtErrorMessage.waitFor({ state: 'visible' });
+        return await this.txtErrorMessage.textContent();
     }
     
 }

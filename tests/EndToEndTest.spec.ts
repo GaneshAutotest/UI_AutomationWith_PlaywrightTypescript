@@ -161,8 +161,10 @@ async function verifyShoppingCart(page: Page) {
 
     const config = new TestConfig();
 
-    // Validate that total price is correct (based on config)
-    expect(await shoppingCartPage.getTotalPrice()).toBe(config.totalPrice);
+    // Validate the selected product line total, not the cart's grand total
+    await expect
+        .poll(() => shoppingCartPage.getProductTotal(config.productName))
+        .toBe(config.totalPrice);
 }
 
 /*

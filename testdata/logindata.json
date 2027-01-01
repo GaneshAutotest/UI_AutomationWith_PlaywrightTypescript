@@ -7,8 +7,8 @@
   },
   {
     "testName": "Invalid login",
-    "email": "abcxyz@xyz.com",
-    "password": "abcxyx",
+    "email": "invalid.user@example.invalid",
+    "password": "NotARealPassword123!",
     "expected": "failure"
   }
 ]

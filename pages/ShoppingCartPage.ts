@@ -7,6 +7,7 @@ export class ShoppingCartPage {
     // Locators using CSS selectors
     private readonly lblTotalPrice: Locator;
     private readonly btnCheckout: Locator;
+    private readonly cartRows: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -14,6 +15,7 @@ export class ShoppingCartPage {
         // Initialize locators with CSS selectors
         this.lblTotalPrice = page.locator("//*[@id='content']/div[2]/div/table//strong[text()='Total:']//following::td");
         this.btnCheckout = page.locator("a[class='btn btn-primary']");
+        this.cartRows = page.locator("#content form table tbody tr");
     }
 
     /**
@@ -27,6 +29,15 @@ export class ShoppingCartPage {
             console.log(`Unable to retrieve total price: ${error}`);
             return null;
         }
+    }
+
+    /**
+     * Get the line-item total for a product in the cart
+     */
+    async getProductTotal(productName: string): Promise<string | null> {
+        const productRow = this.cartRows.filter({ hasText: productName });
+        await productRow.first().waitFor({ state: 'visible' });
+        return await productRow.first().locator('td').nth(5).textContent();
     }
 
     /**
